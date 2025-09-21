@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoTestWizards - AI Test Case Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2em;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #336699;
+    }
+    textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 1em;
+    }
+    .output {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 0 5px #ccc;
+    }
+    .test-case {
+      background-color: #e1f5fe;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-left: 5px solid #0288d1;
+    }
+    .compliance {
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AutoTestWizards - AI Test Case Generator</h1>
+  <p>Enter your healthcare software requirements below:</p>
+  
+  <textarea id="requirements" rows="6" placeholder="Paste or type healthcare software requirements here..."></textarea>
+  
+  <button onclick="generateTestCases()">Generate Test Cases</button>
+  
+  <div class="output" id="output" style="display:none;">
+    <h2>Generated Test Cases</h2>
+    <div id="testCasesContainer"></div>
+  </div>
+  
+  <script>
+    function generateTestCases() {
+      const requirements = document.getElementById('requirements').value.trim();
+      const outputDiv = document.getElementById('output');
+      const container = document.getElementById('testCasesContainer');
+      container.innerHTML = '';
+      
+      if (!requirements) {
+        alert('Please enter healthcare software requirements.');
+        return;
+      }
+      
+      // Simulated AI-powered test case generation (mock)
+      const testCases = [
+        {id: 1, description: 'Verify patient data is saved securely.', compliance: true},
+        {id: 2, description: 'Ensure data access follows HIPAA compliance.', compliance: true},
+        {id: 3, description: 'Test system handles invalid input gracefully.', compliance: true}
+      ];
+      
+      testCases.forEach(tc => {
+        const tcElem = document.createElement('div');
+        tcElem.className = 'test-case';
+        tcElem.innerHTML = `
+          <p><strong>Test Case #${tc.id}:</strong> ${tc.description}</p>
+          <p class="compliance">Compliant: ${tc.compliance ? 'Yes' : 'No'}</p>
+        `;
+        container.appendChild(tcElem);
+      });
+      
+      outputDiv.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
